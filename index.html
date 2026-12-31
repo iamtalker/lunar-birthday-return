@@ -8,7 +8,8 @@ input{font:inherit;font-size:1.15rem;padding:8px 12px;border:1px solid var(--sub
 #say{font-size:1.25rem;line-height:1.5;margin:18px 0 6px}#say b{color:var(--go)}
 #hits{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 26px}#hits b{font-size:1.3rem;font-variant-numeric:tabular-nums}#hits span{color:var(--sub);margin-left:6px}
 svg{display:block;width:100%;height:240px;margin-top:14px}svg text{fill:var(--sub);font-size:13px}svg line{stroke:var(--line)}svg .zero{stroke:var(--sub)}circle{fill:var(--sub);opacity:.55}circle.hit{fill:var(--go);opacity:1}
-table{border-collapse:collapse;margin:10px 0}td,th{padding:4px 22px 4px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:600}</style></head><body><main>
+table{border-collapse:collapse;margin:10px 0}td,th{padding:4px 22px 4px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:600}</style><style>.more{margin:40px 0 0}@media print{.more{display:none!important}}</style>
+</head><body><main>
 <h1>음력 생일이 돌아오는 해</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
 <p>태어난 날에는 양력 생일과 음력 생일이 같은 날입니다. 그 뒤로는 해마다 어긋나다가 어느 해에 다시 만납니다. 그해가 언제인지 찾아 드립니다.</p>
 <label for="d">양력으로 태어난 날</label><input type="date" id="d" min="1920-02-20" max="2050-12-31" value="1990-05-15">
@@ -22,6 +23,7 @@ table{border-collapse:collapse;margin:10px 0}td,th{padding:4px 22px 4px 0;text-a
 <h2>어떻게 계산했나</h2>
 <p>해와 달의 위치를 계산해 한국 표준시로 음력 달력을 만들었습니다. 1920년부터 2050년까지 1,619개 달의 초하루, 달 이름, 길이가 <a href="https://astro.kasi.re.kr/life/pageView/8">한국천문연구원 음양력 변환</a>과 모두 같습니다. 2051년부터는 견줄 공식 자료가 없는 예상입니다.</p>
 <p class="sub">윤달에 태어났으면 같은 이름의 평달을 음력 생일로 봅니다. 30일에 태어났는데 그해 그 달이 29일까지면 음력 생일이 없는 해로 둡니다. 비율을 셀 때는 윤달과 2월 29일에 태어난 경우를 뺐습니다. 코드: <a href="https://github.com/iamtalker/lunar-birthday-return">GitHub</a></p>
+<p class="more"><a href="https://iamtalker.github.io/small-curiosities/" style="color:inherit">궁금해서 끝까지 해 본 다른 것들</a></p>
 </main><script src="data.js"></script><script src="logic.js"></script><script>
 const $=i=>document.getElementById(i);let now=null;
 function draw(){if(!now)return;const W=$('chart').clientWidth,H=240,l=46,x=n=>l+(n-1)*(W-l-10)/99,y=o=>112-o*3;
